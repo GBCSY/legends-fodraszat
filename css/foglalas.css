@@ -1,0 +1,38 @@
+/* Foglalás oldal főcím (fehér, nagy) */
+.foglalas-cim {
+    margin-top: 100px;
+    font-size: 60px;
+    font-weight: bold;
+    color: #fff !important;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* Rádiógombok elrejtése (az idősáv slot-ok használják) */
+input[type="radio"] {
+    display: none;
+}
+
+/* Időpont konténer teljes szélességű */
+#idopontok {
+    text-align: center;
+    width: 100%;
+}
+
+/* Input és select mezők alap stílusa (global felülírás) */
+select, input {
+    width: 100%;
+    max-width: 100%;
+    height: 40px;
+    border-radius: 5px;
+    padding: 0px 14px;
+    background-color: rgba(255, 255, 255, 0.856);
+    border: none;
+    box-sizing: border-box;
+}
+
+/* Reszponzív: kisebb cím mobilon */
+@media (max-width: 996px) {
+    .foglalas-cim {
+        font-size: 35px;
+    }
+}

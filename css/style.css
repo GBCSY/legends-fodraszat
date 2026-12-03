@@ -1,0 +1,342 @@
+/* Alap stílusok */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+a:hover, a:focus, a:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+body {
+    font-family: "Noto Kufi Arabic", sans-serif;
+    background-color: #1a1a1a;
+}
+
+/* Navigációs sáv */
+.navbar {
+    font-family: "Inter", "Open Sans", sans-serif;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 0px 25px rgba(0,0,0,.5);
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Logo (bal) */
+.navbar-logo {
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+/* Közép: 5 fix link */
+.nav-center {
+    display: flex;
+    list-style: none;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-center li {
+    display: flex;
+    align-items: center;
+}
+
+.nav-center a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.92rem;
+    padding: 0.4rem 0.7rem;
+    display: block;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-center a:hover {
+    color: #c9a84c;
+    background: rgba(201, 168, 76, 0.08);
+}
+
+.nav-center a.nav-aktiv {
+    color: #c9a84c;
+    background: rgba(201, 168, 76, 0.1);
+}
+
+/* Jobb: hamburger ikon (user menü) */
+.user-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 7px 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.user-menu-toggle:hover,
+.user-menu-toggle.open {
+    border-color: rgba(201, 168, 76, 0.4);
+    background: rgba(201, 168, 76, 0.08);
+}
+
+.umt-bar {
+    width: 18px;
+    height: 2px;
+    background-color: #a8a29e;
+    border-radius: 2px;
+    transition: all 0.2s;
+}
+
+.user-menu-toggle:hover .umt-bar,
+.user-menu-toggle.open .umt-bar {
+    background-color: #c9a84c;
+}
+
+/* User dropdown */
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 2rem;
+    margin-top: 6px;
+    background: #222;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 8px 0;
+    min-width: 200px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.2s ease;
+    z-index: 1001;
+}
+
+.user-dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ud-header {
+    padding: 10px 16px 8px;
+    border-bottom: 1px solid #333;
+    margin-bottom: 4px;
+}
+
+.ud-nev {
+    color: #f0ece4;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.ud-link {
+    display: block;
+    padding: 8px 16px;
+    color: #a8a29e;
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+}
+
+.ud-link:hover {
+    background: rgba(201, 168, 76, 0.08);
+    color: #c9a84c;
+}
+
+.ud-aktiv {
+    color: #c9a84c;
+}
+
+.ud-admin {
+    color: #c9a84c;
+    font-weight: 600;
+}
+
+.ud-divider {
+    height: 1px;
+    background: #333;
+    margin: 4px 0;
+}
+
+.ud-logout {
+    color: #f87171;
+}
+
+.ud-logout:hover {
+    background: rgba(248, 113, 113, 0.08);
+    color: #f87171;
+}
+
+.ud-reg {
+    color: #c9a84c;
+    font-weight: 600;
+}
+
+/* Mobil overlay */
+.mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.95);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0s 0.3s;
+}
+
+.mobile-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s, visibility 0s;
+}
+
+.mobile-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.mobile-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.mobile-nav li {
+    margin: 8px 0;
+}
+
+.mobile-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.3rem;
+    padding: 8px 20px;
+    display: inline-block;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.mobile-nav a:hover {
+    color: #c9a84c;
+    background: rgba(201, 168, 76, 0.1);
+}
+
+.mobile-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 16px 40px;
+}
+
+.mobile-logout {
+    color: #f87171 !important;
+}
+
+/* Desktop: közép linkek láthatóak, mobil overlay rejtett */
+@media (min-width: 997px) {
+    .nav-center { display: flex; }
+    .mobile-overlay { display: none !important; }
+}
+
+/* Mobil: közép linkek elrejtve, overlay-ben jelennek meg */
+@media (max-width: 996px) {
+    .nav-center { display: none; }
+    .user-dropdown { display: none !important; }
+}
+
+footer{
+    height: 10vh;
+    background-image: linear-gradient(to bottom, #1a1a1a 20%, rgba(0, 0, 0, 0) 80%, #1a1a1a), 
+    url(../img/bg_rolunk.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.footer-box{
+    margin-top: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: center;
+    padding: 20px 0px;
+    box-shadow: 5px 5px 45px rgba(0,0,0,0.5);
+}
+
+.footer-szoveg{
+    color: #fff;
+    font-size: 17px;
+    margin: 0px 25px;
+}
+
+@media (max-width: 996px){
+    
+
+    .footer-box{
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        margin-top: 0;
+        background: rgba(26, 26, 26, 0.95);
+        padding: 28px 20px;
+        gap: 0;
+    }
+
+    .footer-szoveg{
+        margin: 0;
+        padding: 8px 0;
+        width: 100%;
+        font-size: 15px;
+        box-shadow: none;
+    }
+
+    .footer-szoveg a {
+        color: #c9a84c;
+    }
+}
